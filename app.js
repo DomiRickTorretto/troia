@@ -1,11 +1,11 @@
-/* Quella — soft wellness app (vanilla JS, localStorage) */
+/* TROIA — soft wellness app (vanilla JS, localStorage) */
 (function(){
 'use strict';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-const LS = 'quella.v1';
+const LS = 'troia.v1';
 const MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 const GIORNI = ['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 const EMO = ['😞','😕','🙂','😊','🤩'];
@@ -408,7 +408,7 @@ function notifSupported(){ return 'Notification' in window; }
 function notifGranted(){ return notifSupported() && Notification.permission === 'granted'; }
 function showNotif(title, body, tag){
   if(!notifGranted()) return;
-  const opts = {body, icon:'icons/icon-192.png', badge:'icons/icon-192.png', tag: tag || 'quella'};
+  const opts = {body, icon:'icons/icon-192.png', badge:'icons/icon-192.png', tag: tag || 'troia'};
   try{
     if(navigator.serviceWorker && navigator.serviceWorker.ready){
       navigator.serviceWorker.ready.then(reg => reg.showNotification(title, opts)).catch(() => { try{ new Notification(title, opts); }catch(e){} });
@@ -505,7 +505,7 @@ async function buildPostcard(){
 
   // brand
   x.fillStyle = accent; x.font = '500 26px Jost, sans-serif';
-  spaced(x, 'QUELLA', 110, 158, 10);
+  spaced(x, 'TROIA', 110, 158, 10);
 
   // date range
   const end = new Date(), start = addDays(end, -6);
@@ -585,14 +585,14 @@ function openPostcard(){
       $('#pc-img').src = cv.toDataURL('image/jpeg', 0.92);
       $('#pc-dl').addEventListener('click', () => {
         cv.toBlob(b => {
-          const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'quella-settimana-' + dkey() + '.jpg';
+          const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'troia-settimana-' + dkey() + '.jpg';
           document.body.appendChild(a); a.click(); a.remove(); toast('Cartolina salvata');
         }, 'image/jpeg', 0.92);
       });
       $('#pc-share').addEventListener('click', async () => {
         try{
           const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.92));
-          const file = new File([blob], 'quella-settimana.jpg', {type:'image/jpeg'});
+          const file = new File([blob], 'troia-settimana.jpg', {type:'image/jpeg'});
           if(navigator.canShare && navigator.canShare({files: [file]})) await navigator.share({files: [file], title: 'La mia settimana su TROIA'});
           else toast('Condivisione non disponibile qui: scaricala');
         }catch(e){}
@@ -1518,7 +1518,7 @@ function wire(){
     if(act === 'export'){
       el.addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(S, null, 2)], {type:'application/json'});
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'quella-backup-' + dkey() + '.json';
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'troia-backup-' + dkey() + '.json';
         document.body.appendChild(a); a.click(); a.remove(); toast('Backup scaricato');
       });
     }
