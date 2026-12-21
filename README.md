@@ -1,4 +1,4 @@
-# Quella
+# TROIA
 
 Rituali quotidiani, umore, diario, sfide e piccole cose per prenderti il tuo momento.
 PWA offline in italiano: nessun account, nessun abbonamento, i dati restano sul telefono.
