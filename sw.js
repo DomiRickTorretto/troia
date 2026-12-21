@@ -1,4 +1,4 @@
-const CACHE = 'quella-v5';
+const CACHE = 'troia-v1';
 const CORE = [
   './',
   './index.html',
