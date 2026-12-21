@@ -328,7 +328,7 @@ function affIdx(){ return dayOfYear() % AFFIRMATIONS.length; }
 function anyAward(k){ return Object.values(S.log).some(l => l.awards && l.awards[k]); }
 
 /* ---------------- xp, livelli, traguardi ---------------- */
-const LEVEL_NAMES = ['Seme','Germoglio','Bocciolo','Prima luce','Rugiada','Luna crescente','Fiorita','Quella'];
+const LEVEL_NAMES = ['Seme','Germoglio','Bocciolo','Prima luce','Rugiada','Luna crescente','Fiorita','TROIA'];
 function levelInfo(xp){
   let l = 1;
   while(xp >= 100*l*(l+1)/2) l++;
@@ -449,8 +449,8 @@ function scheduleReminders(){
         const amDone = !am.length || am.every(r => doneIds.includes(r.id));
         const allDone = !S.rituals.length || S.rituals.every(r => doneIds.includes(r.id));
         const isAm = next.key === 'remindAm';
-        if(isAm && !amDone) showNotif('Quella', 'Buongiorno. I tuoi rituali del mattino ti aspettano.', 'am-' + k);
-        else if(!isAm && !allDone) showNotif('Quella', 'Ultimo giro: chiudi la giornata con un gesto per te.', 'pm-' + k);
+        if(isAm && !amDone) showNotif('TROIA', 'Buongiorno. I tuoi rituali del mattino ti aspettano.', 'am-' + k);
+        else if(!isAm && !allDone) showNotif('TROIA', 'Ultimo giro: chiudi la giornata con un gesto per te.', 'pm-' + k);
       }
     }catch(e){}
     scheduleReminders();
@@ -571,7 +571,7 @@ async function buildPostcard(){
   x.fillText('✦  ' + streak() + (streak() === 1 ? ' giorno di fila' : ' giorni di fila'), 110, H - 170);
   x.fillStyle = muted; x.font = '400 22px Jost, sans-serif';
   x.textAlign = 'right';
-  x.fillText('fatta con Quella', W - 110, H - 170);
+  x.fillText('fatta con TROIA', W - 110, H - 170);
   x.textAlign = 'left';
 
   return cv;
@@ -593,7 +593,7 @@ function openPostcard(){
         try{
           const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.92));
           const file = new File([blob], 'quella-settimana.jpg', {type:'image/jpeg'});
-          if(navigator.canShare && navigator.canShare({files: [file]})) await navigator.share({files: [file], title: 'La mia settimana su Quella'});
+          if(navigator.canShare && navigator.canShare({files: [file]})) await navigator.share({files: [file], title: 'La mia settimana su TROIA'});
           else toast('Condivisione non disponibile qui: scaricala');
         }catch(e){}
       });
@@ -687,7 +687,7 @@ function renderOnboard(){
       + '<div class="q-foot"><button class="btn block" id="onb-go">' + (onb.edit ? 'Aggiorna il mio percorso' : 'Inizia adesso') + '</button></div>';
   }
 
-  v.innerHTML = '<div id="quiz"><div class="q-top"><span class="q-brand">Quella</span>' + backBtn + '</div>' + body + '</div>';
+  v.innerHTML = '<div id="quiz"><div class="q-top"><span class="q-brand">TROIA</span>' + backBtn + '</div>' + body + '</div>';
 
   const back = $('#q-back');
   if(back) back.addEventListener('click', () => {
@@ -1087,7 +1087,7 @@ function viewIo(){
     + '<p class="lead" style="margin:12px 0 6px">Un pensiero gentile all\u2019ora che scegli.</p>'
     + '<div class="sw"><label>Mattina</label><input type="time" data-rem="remindAm" value="' + esc(S.settings.remindAm || '') + '"></div>'
     + '<div class="sw"><label>Sera</label><input type="time" data-rem="remindPm" value="' + esc(S.settings.remindPm || '') + '"></div>'
-    + '<p class="lead" style="margin:12px 0 0;font-size:12px">Le notifiche arrivano anche ad app chiusa quando Quella è pubblicata in HTTPS e installata in home.</p></section>';
+    + '<p class="lead" style="margin:12px 0 0;font-size:12px">Le notifiche arrivano anche ad app chiusa quando TROIA è pubblicata in HTTPS e installata in home.</p></section>';
 
   // data
   html += '<section class="card"><h2>I tuoi dati</h2><p class="lead">Tutto resta su questo telefono. Fai un backup ogni tanto.</p>'
@@ -1488,7 +1488,7 @@ function wire(){
           const perm = await Notification.requestPermission();
           if(perm === 'granted'){
             S.settings.notif = true; save();
-            showNotif('Quella', 'Ok, ci sono. Ti ricorderò con dolcezza di prenderti il tuo momento.', 'welcome');
+            showNotif('TROIA', 'Ok, ci sono. Ti ricorderò con dolcezza di prenderti il tuo momento.', 'welcome');
             scheduleReminders();
             toast('Notifiche attive ✦');
           } else toast('Va bene, niente notifiche');
